@@ -128,16 +128,27 @@ export const certifications = [
 ] as const;
 
 export const travel = {
-  intro: "Travel is the hobby that gets me furthest from a screen. Those are real mountains, and the taller the pin, the more that place has seen of me. Hover or tap a pin to find out where.",
-  // heat: 1 is a visit, 2 is somewhere I lived. Spots too close to tell apart share one entry.
-  // dx slides the pin head sideways so neighbouring places stay easy to tap.
+  intro: "Travel is the hobby that gets me furthest from a screen. Those are real mountains. Hover or tap a pin to find out where.",
+  // heat sizes the glow: 1 is a visit, 2 is somewhere I lived. Spots too close to tell apart share one entry.
+  // dx and up place the pin head relative to its spot, fanned out so neighbouring places stay easy to tap.
   places: [
-    { name: "Pahalgam, Baltal, Amarnath", lon: 75.41, lat: 34.18, heat: 1.6, color: "#E4572E", dx: 46 },
-    { name: "Vaishno Devi", lon: 74.95, lat: 33.03, heat: 1, color: "#7B4FD6", dx: -56 },
-    { name: "Meghalaya", lon: 91.37, lat: 25.47, heat: 1, color: "#1E9E58", dx: 0 },
-    { name: "Mumbai", lon: 72.88, lat: 19.08, heat: 1, color: "#D6246E", dx: -60 },
-    { name: "Pune", lon: 73.86, lat: 18.52, heat: 1, color: "#0B93B5", dx: 44 },
-    { name: "Bengaluru, home for study and work", lon: 77.59, lat: 12.97, heat: 2, color: "#E58E00", dx: 0 },
-    { name: "Rameshwaram", lon: 79.31, lat: 9.29, heat: 1, color: "#2F62E0", dx: 42 },
+    { name: "Pahalgam, Baltal, Amarnath", lon: 75.41, lat: 34.18, heat: 1.6, color: "#E4572E", dx: 46, up: 65 },
+    { name: "Vaishno Devi", lon: 74.95, lat: 33.03, heat: 1, color: "#7B4FD6", dx: -56, up: 52 },
+    { name: "Delhi, Noida, Gurugram", lon: 77.15, lat: 28.54, heat: 1.3, color: "#4338CA", dx: 0, up: 54 },
+    { name: "Gorakhpur", lon: 83.37, lat: 26.76, heat: 1, color: "#0F766E", dx: 25, up: 80 },
+    { name: "Ayodhya", lon: 82.2, lat: 26.8, heat: 1, color: "#F59E0B", dx: -22, up: 89 },
+    { name: "Banaras", lon: 82.99, lat: 25.32, heat: 1, color: "#9D2BC4", dx: 68, up: 44 },
+    { name: "Mangarh", lon: 81.42, lat: 25.75, heat: 1, color: "#65A30D", dx: -38, up: 73 },
+    { name: "Chitrakoot", lon: 80.87, lat: 25.18, heat: 1, color: "#0EA5E9", dx: -60, up: 39 },
+    { name: "Maihar", lon: 80.76, lat: 24.26, heat: 1, color: "#92400E", dx: -52, up: -2 },
+    { name: "Prayagraj, home", lon: 81.85, lat: 25.44, heat: 2, color: "#E11D48", dx: 21, up: 71 },
+    { name: "Meghalaya", lon: 91.37, lat: 25.47, heat: 1, color: "#1E9E58", dx: 0, up: 52 },
+    { name: "Mumbai", lon: 72.88, lat: 19.08, heat: 1, color: "#D6246E", dx: -60, up: 52 },
+    { name: "Pune", lon: 73.86, lat: 18.52, heat: 1, color: "#0B93B5", dx: 44, up: 52 },
+    { name: "Hyderabad", lon: 78.49, lat: 17.39, heat: 1, color: "#14B8A6", dx: 12, up: 52 },
+    { name: "Hampi", lon: 76.46, lat: 15.34, heat: 1, color: "#C2410C", dx: -55, up: 19 },
+    { name: "Bellary, lived here", lon: 76.92, lat: 15.14, heat: 2, color: "#DB2777", dx: 78, up: 26 },
+    { name: "Bengaluru, study and work", lon: 77.59, lat: 12.97, heat: 2, color: "#E58E00", dx: 0, up: 74 },
+    { name: "Rameshwaram", lon: 79.31, lat: 9.29, heat: 1, color: "#2F62E0", dx: 42, up: 52 },
   ],
 } as const;

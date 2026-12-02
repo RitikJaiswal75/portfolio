@@ -9,6 +9,20 @@ const places = travel.places.map((p) => {
 });
 const SCALE_KM = 500;
 
+function Label({ place: p, ground, camera }: { place: (typeof places)[number]; ground: number; camera: Camera }) {
+  const [gx, gy] = view(p.u, p.v, ground, camera);
+  // Rough text width, only used to keep long labels inside the map.
+  const half = p.name.length * 7.6;
+  const x = Math.min(Math.max(gx + p.dx, half + 8), VIEW.w - half - 8);
+  return (
+    <g className="travel__label" aria-hidden="true" transform={`translate(${x} ${gy - p.up - 48})`}>
+      <rect className="travel__drop" x={-half - 5} y="-20" width={half * 2 + 20} height="44" rx="12" />
+      <rect className="travel__card" x={-half - 10} y="-25" width={half * 2 + 20} height="44" rx="12" />
+      <text y="6" textAnchor="middle">{p.name}</text>
+    </g>
+  );
+}
+
 /** A true-to-scale relief map: flat without script, rising into 3D terrain once it scrolls into view. */
 export function TravelMap() {
   const stage = useRef<HTMLDivElement>(null);
@@ -17,6 +31,7 @@ export function TravelMap() {
   const wake = useRef(() => {});
   const [scene, setScene] = useState<{ camera: Camera; ground: number[] }>({ camera: FLAT, ground: places.map(() => 0) });
   const [live, setLive] = useState(false);
+  const [active, setActive] = useState(-1);
 
   useEffect(() => {
     let frame = 0, gone = false;
@@ -109,12 +124,11 @@ export function TravelMap() {
           <text className="travel__scaletext" x="12" y={barY - 14}>{SCALE_KM} km</text>
           {places.map((p, i) => {
             const [gx, gy] = view(p.u, p.v, ground[i], camera);
-            const x = gx + p.dx, y = gy - 30 - p.heat * 22;
-            // Rough text width, only used to keep long labels inside the map.
-            const half = p.name.length * 7.6;
+            const x = gx + p.dx, y = gy - p.up;
             return (
-              <g key={p.name} className="travel__place" style={{ color: p.color }} tabIndex={0} role="img" aria-label={p.name}>
-                <ellipse className="travel__heat" cx={gx} cy={gy} rx={10 + p.heat * 9} ry={(10 + p.heat * 9) * Math.cos(camera.pitch)} />
+              <g key={p.name} className="travel__place" style={{ color: p.color }} tabIndex={0} role="img" aria-label={p.name}
+                onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(-1)} onFocus={() => setActive(i)} onBlur={() => setActive(-1)}>
+                <ellipse className="travel__heat" cx={gx} cy={gy} rx={4 + p.heat * 9} ry={(4 + p.heat * 9) * Math.cos(camera.pitch)} />
                 <path className="travel__stem" d={`M${gx} ${gy}L${x} ${y}`} />
                 <circle className="travel__hit" cx={x} cy={y} r="30" />
                 <g className="travel__pin">
@@ -122,14 +136,11 @@ export function TravelMap() {
                   <circle className="travel__head" cx={x} cy={y} r="17" />
                   <circle className="travel__shine" cx={x - 5} cy={y - 5} r="4.5" />
                 </g>
-                <g className="travel__label" aria-hidden="true" transform={`translate(${Math.min(Math.max(x, half + 8), VIEW.w - half - 8)} ${y - 48})`}>
-                  <rect className="travel__drop" x={-half - 5} y="-20" width={half * 2 + 20} height="44" rx="12" />
-                  <rect className="travel__card" x={-half - 10} y="-25" width={half * 2 + 20} height="44" rx="12" />
-                  <text y="6" textAnchor="middle">{p.name}</text>
-                </g>
               </g>
             );
           })}
+          {/* Drawn after every pin, so a neighbouring pin never covers the name. */}
+          {active >= 0 && <Label place={places[active]} ground={ground[active]} camera={camera} />}
         </svg>
       </div>
     </div>

@@ -126,10 +126,9 @@ main:focus { outline: none; }
 .travel__pin { transform-box: fill-box; transform-origin: center; transition: transform var(--motion-base) cubic-bezier(.3,1.8,.5,1); }
 .travel__place:hover .travel__pin, .travel__place:focus .travel__pin { transform: scale(1.25); }
 .travel__place:focus-visible .travel__hit { stroke: var(--color-text); stroke-width: 3; }
-.travel__label { opacity: 0; pointer-events: none; transition: opacity var(--motion-fast); }
+.travel__label { pointer-events: none; }
 .travel__card { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 3; }
 .travel__label text { fill: var(--color-text); font-family: var(--font-display); font-size: 28px; font-weight: 700; }
-.travel__place:hover .travel__label, .travel__place:focus .travel__label { opacity: 1; }
 .prose { display: grid; gap: var(--space-4); max-width: 38rem; }
 
 .rows { display: grid; }
