@@ -1,0 +1,13 @@
+# Ritik Jaiswal
+
+> Senior Software Engineer at Moody’s Analytics who builds frontend systems with React, Vue and TypeScript. Based in Prayagraj, India.
+
+## Pages
+
+- [Portfolio](https://ritik.cc/): experience, projects, skills, travel and education
+- [Résumé (PDF)](https://ritik.cc/documents/resume.pdf)
+
+## Profiles
+
+- [GitHub](https://github.com/RitikJaiswal75)
+- [LinkedIn](https://www.linkedin.com/in/ritikjaiswal75/)

@@ -15,6 +15,17 @@ Node 22.6 or newer is recommended (the token and résumé scripts run TypeScript
 | `npm run preview` | Serve the built site |
 | `npm run resume` | Regenerate `scripts/resume.html` from the content file |
 
+## Deploying on Cloudflare Pages
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | read from `.node-version` |
+| `GOOGLE_SITE_VERIFICATION` (optional variable) | the `content` value of Search Console's HTML tag |
+
+`public/_headers` sets caching and keeps `pages.dev` addresses out of search. `public/404.html` is served for unknown URLs.
+
 ## Mobile first
 
 Base CSS targets a phone. Add room with `min-width` queries only, and keep touch targets at least 44px.
