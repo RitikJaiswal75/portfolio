@@ -82,11 +82,12 @@ main:focus { outline: none; }
 .footer__links a { justify-content: center; }
 
 /* Skills as chunky chips. */
-#skills .ui-tabs__list { border: 0; gap: var(--space-3); padding: var(--space-1); }
+#skills .ui-tabs__list { flex-wrap: wrap; overflow: visible; border: 0; gap: var(--space-3); padding: var(--space-1); }
 #skills .ui-tabs__trigger { padding: var(--space-3) var(--space-5); border: 1.5px solid var(--color-text); border-radius: var(--radius-pill); color: var(--color-text); }
 #skills .ui-tabs__trigger[data-state="active"] { background: var(--color-text); color: var(--color-bg); }
 #skills .ui-taglist { gap: var(--space-4); }
-#skills .ui-tag { font-family: var(--font-display); font-size: var(--text-lg); padding: var(--space-3) var(--space-5); background: var(--color-surface); border: 1.5px solid var(--color-text); border-radius: var(--radius-md); transition: transform var(--motion-fast) var(--motion-ease); }
+#skills .ui-tag { font-family: var(--font-display); font-size: var(--text-md); padding: var(--space-2) var(--space-4); background: var(--color-surface); border: 1.5px solid var(--color-text); border-radius: var(--radius-md); transition: transform var(--motion-fast) var(--motion-ease); }
+@media (min-width: 40rem) { #skills .ui-tag { font-size: var(--text-lg); padding: var(--space-3) var(--space-5); } }
 #skills li:nth-child(3n + 1) .ui-tag { background: var(--color-accent-soft); }
 #skills li:nth-child(4n + 2) .ui-tag { background: var(--color-signal-soft); }
 #skills li:hover .ui-tag { transform: rotate(-3deg) translateY(-3px); }
@@ -103,26 +104,31 @@ main:focus { outline: none; }
 .travel__title { font-size: var(--text-xl); margin-bottom: var(--space-3); }
 .travel__intro { max-width: 32rem; }
 .travel__credit { font-size: var(--text-xs); color: var(--color-text-muted); }
-.travel__map { width: 100%; max-width: 30rem; height: auto; justify-self: center; overflow: visible; }
+.travel__map { position: relative; width: 100%; max-width: 32rem; justify-self: center; }
+.travel__map > canvas, .travel__map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.travel__relief { position: absolute; height: auto; }
+.travel__intro + .travel__credit { margin-top: var(--space-4); }
+.travel__relief, .travel__terrain { filter: drop-shadow(0 6px 0 var(--color-accent)); }
 /* Wide screens tuck the faded map into the empty column under the About heading. */
 @media (min-width: 60rem) {
   #about > .ui-container { position: relative; }
-  .travel__map { position: absolute; left: 0; bottom: 0; width: 36%; pointer-events: none; }
-  .travel__place { pointer-events: auto; }
+  .travel__map { position: absolute; left: 0; bottom: 0; width: 35%; }
 }
-.travel__grain, .travel__slab, .travel__column, .travel__tip, .travel__stem { fill: none; stroke-linecap: round; }
-.travel__grain { stroke: var(--color-border-strong); stroke-width: 4.5; opacity: 0.4; }
-.travel__slab { stroke: var(--color-border); stroke-width: 4.5; opacity: 0.6; }
-.travel__column { stroke: currentColor; stroke-width: 4; opacity: 0.55; }
-.travel__tip { stroke: currentColor; stroke-width: 6.5; }
-.travel__stem { stroke: currentColor; stroke-width: 2.5; }
+/* Pins and labels share the ink outline and offset shadow of the cards. */
+.travel__scale, .travel__stem { fill: none; stroke: var(--color-text); stroke-width: 3; stroke-linecap: round; }
+.travel__scaletext { fill: var(--color-text); font-family: var(--font-mono); font-size: 22px; }
+.travel__heat { fill: currentColor; fill-opacity: 0.4; stroke: currentColor; stroke-width: 2.5; }
 .travel__place { cursor: pointer; outline: none; }
-.travel__hit { fill: currentColor; fill-opacity: 0.2; }
-.travel__pin { fill: currentColor; stroke: var(--color-surface); stroke-width: 3; }
-.travel__place:hover .travel__hit, .travel__place:focus .travel__hit { fill-opacity: 0.4; stroke: currentColor; stroke-width: 2.5; }
+.travel__hit { fill: currentColor; fill-opacity: 0; }
+.travel__drop { fill: var(--color-text); }
+.travel__head { fill: currentColor; stroke: var(--color-text); stroke-width: 3; }
+.travel__shine { fill: var(--color-surface); }
+.travel__pin { transform-box: fill-box; transform-origin: center; transition: transform var(--motion-base) cubic-bezier(.3,1.8,.5,1); }
+.travel__place:hover .travel__pin, .travel__place:focus .travel__pin { transform: scale(1.25); }
+.travel__place:focus-visible .travel__hit { stroke: var(--color-text); stroke-width: 3; }
 .travel__label { opacity: 0; pointer-events: none; transition: opacity var(--motion-fast); }
-.travel__label rect { fill: var(--color-surface); stroke: currentColor; stroke-width: 3; }
-.travel__label text { fill: var(--color-text); font-size: 20px; font-weight: 700; }
+.travel__card { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 3; }
+.travel__label text { fill: var(--color-text); font-family: var(--font-display); font-size: 28px; font-weight: 700; }
 .travel__place:hover .travel__label, .travel__place:focus .travel__label { opacity: 1; }
 .prose { display: grid; gap: var(--space-4); max-width: 38rem; }
 
