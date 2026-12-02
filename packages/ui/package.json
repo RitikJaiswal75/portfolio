@@ -1,0 +1,36 @@
+{
+  "name": "@ritik/ui",
+  "version": "1.0.0",
+  "description": "Design tokens and accessible React components behind ritik.cc",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "tokens": "node --experimental-strip-types scripts/build-tokens.ts",
+    "build": "npm run tokens && vite build && tsc -p tsconfig.build.json",
+    "test": "npm run tokens && vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-tabs": "^1.2.1",
+    "@radix-ui/react-toggle-group": "^1.2.1",
+    "class-variance-authority": "^0.7.1"
+  }
+}
