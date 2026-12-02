@@ -1,50 +1,46 @@
-# React + TypeScript + Vite
+# ritik.cc
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio of Ritik Jaiswal, Senior Software Engineer. React 19, TypeScript and Vite, prerendered to static HTML.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Node 22.6 or newer is recommended (the token and résumé scripts run TypeScript directly).
 
-## Expanding the ESLint configuration
+| Command | What it does |
+|---|---|
+| `npm install` | Install the site and the UI library |
+| `npm run dev` | Local development |
+| `npm run check` | Lint, library tests and production build |
+| `npm run build` | Static output in `dist/` |
+| `npm run preview` | Serve the built site |
+| `npm run resume` | Regenerate `scripts/resume.html` from the content file |
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Mobile first
 
-- Configure the top-level `parserOptions` property like this:
+Base CSS targets a phone. Add room with `min-width` queries only, and keep touch targets at least 44px.
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+## Boot splash
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Lives inline in `index.html`. It plays once per browser session for about two seconds, a tap skips it,
+and it is turned off for people who prefer reduced motion.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Layout
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- `packages/ui` is **@ritik/ui**, the design system and component library
+- `src/content/profile.ts` holds every fact and line of copy
+- `src/pages` has the home page and the live design system page (`/system/`)
+
+## Updating content
+
+Edit `src/content/profile.ts`. For the résumé, run `npm run resume`, open `scripts/resume.html` in a browser,
+print to PDF (A4) and save it as `public/documents/resume.pdf`.
+
+## Design system
+
+Tokens live in `packages/ui/src/tokens.ts` and generate `tokens.css`. Change tokens there, never in the CSS.
+Tests check WCAG AA contrast in both themes.
+
+Components: Button, Container, Section, Cluster, Card, Tag, TagList, Stat, StatGroup, Timeline,
+Tabs, SegmentedControl, NavBar, ThemeToggle, DotMeter.
+
+While editing the library alongside the site, rebuild it with `npm run build:ui`.

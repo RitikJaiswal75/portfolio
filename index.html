@@ -1,67 +1,56 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/images/profile_v1.jpg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Ritik Jaiswal">
-
-  <title>Full stack software developer | Ritik Jaiswal </title>
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" as="style"
-    onload="this.rel='stylesheet'">
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Lato&display=swap" as="style"
-    onload="this.rel='stylesheet'">
-
-
-  <link rel="preload" href="/images/profile_v1.webp" as="image">
-  <link rel="preload" href="/images/profile_portrait.webp" as="image">
-
-  <meta name="description"
-    content="Ritik Jaiswal is a full-stack developer with 2+ years in React, TypeScript, backend development, Discord bots, and Mocha testing." />
-
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="https://ritik.cc/">
-
-  <meta name="keywords"
-    content="Ritik Jaiswal, full-stack developer, frontend engineer, backend development, React, TypeScript, JavaScript, web optimization, scalable applications, Discord bots, Mocha testing, networking, Noida, Bangalore, Allahabad, Prayagraj, Delhi, software engineering, application development, web development, cloud computing, Agile, CI/CD, Git, SQL, NoSQL, Java, Python, software testing, software architecture, JioCinema, TCS projects, technology enthusiast, software development, tech community, mobile application development, software internships, remote work, coding tutorials, open source projects, data structures, algorithms, user interface design, problem-solving, team collaboration, technical documentation, DevOps, microservices, RESTful APIs, performance testing, agile Scrum, project management, IT consulting, software lifecycle, digital transformation, database management, coding challenges, technical interviews, personal projects, cybersecurity solutions, IT events, software workshops, programming languages, coding bootcamps, machine learning, artificial intelligence, networking strategies, building a tech portfolio, software prototyping, business intelligence, e-commerce development, fintech solutions, healthcare technology, _ritikj1, ritik jaiswal 75, moodys" />
-
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ritik.cc/">
-  <meta property="og:title" content="Ritik Jaiswal">
-  <meta property="og:description"
-    content="Explore Ritik's portfolio showcasing projects, skills, and experience in software development and technology.">
-  <meta property="og:image" content="https://portfolio.ritik.cc/images/profile_v1.jpg">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://ritik.cc/">
-  <meta name="twitter:title" content="Ritik Jaiswal">
-  <meta name="twitter:description"
-    content="Check out Ritik's portfolio showcasing projects and skills in software development.">
-  <meta name="twitter:image" content="https://ritik.cc/images/profile_v1.jpg">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>%TITLE%</title>
+  <meta name="description" content="%DESCRIPTION%" />
+  <meta name="author" content="Ritik Jaiswal" />
+  <link rel="canonical" href="%CANONICAL%" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="%CANONICAL%" />
+  <meta property="og:title" content="%TITLE%" />
+  <meta property="og:description" content="%DESCRIPTION%" />
+  <meta property="og:image" content="https://ritik.cc/images/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ritik.cc/images/og.png" />
+  <!--theme-->
+  <!--jsonld-->
+  <!-- splash:start -->
   <style>
-    *::-webkit-scrollbar {
-      width: .5rem;
-      background-color: rgb(157, 149, 107);
-      border-radius: .5rem;
-    }
-
-    *::-webkit-scrollbar-thumb {
-      width: .5rem;
-      background-color: orange;
-      border-radius: .5rem;
-    }
+    /* Boot splash. Inline so it paints before any bundle, and CSS alone dismisses it if scripts fail. */
+    #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1.25rem; padding: 1.5rem; text-align: center; cursor: pointer;
+      background: var(--color-bg, #F4F6FA); color: var(--color-text, #14213D); animation: splash-out .45s cubic-bezier(.7,0,.3,1) 1.5s forwards; }
+    .no-splash #splash { display: none; }
+    #splash svg { width: 5.5rem; height: 5.5rem; overflow: visible; }
+    #splash rect { fill: var(--color-accent, #2547D0); transform-box: fill-box; transform-origin: center; animation: splash-tile .55s cubic-bezier(.2,1.4,.4,1) both; }
+    #splash rect:nth-child(1) { --x: -28px; --y: -28px; }
+    #splash rect:nth-child(2) { --x: 28px; --y: -28px; animation-delay: .1s; }
+    #splash rect:nth-child(3) { --x: -28px; --y: 28px; animation-delay: .2s; }
+    #splash rect:nth-child(4) { --x: 28px; --y: 28px; animation-delay: .36s; fill: var(--color-signal, #F2A900); }
+    #splash p { margin: 0; font-family: var(--font-display, system-ui, sans-serif); font-size: 1.625rem; font-weight: 750; line-height: 1.2; animation: splash-rise .45s ease-out .55s both; }
+    #splash small { display: block; margin-top: .35rem; font-family: var(--font-body, system-ui, sans-serif); font-size: .9375rem; font-weight: 500; color: var(--color-text-muted, #4A5673); }
+    #splash i { width: 9rem; height: 3px; border-radius: 3px; background: var(--color-accent, #2547D0); transform-origin: left; animation: splash-load 1.45s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes splash-tile { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(-45deg) scale(.4); } to { opacity: 1; transform: none; } }
+    @keyframes splash-rise { from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }
+    @keyframes splash-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes splash-out { to { transform: translateY(-100%); visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { #splash { display: none; } }
   </style>
+  <script>try{if(sessionStorage.getItem("booted"))document.documentElement.classList.add("no-splash");else sessionStorage.setItem("booted","1")}catch(e){}</script>
+  <!-- splash:end -->
 </head>
-
-<body class="bg-[#231f1e]">
-  <div id="root" class="my-4 sm:my-12 max-w-[1400px] mx-auto"></div>
-  <script type="module" src="/src/main.tsx"></script>
+<body>
+  <!-- boot:start -->
+  <div id="splash" aria-hidden="true">
+    <svg viewBox="0 0 32 32"><rect x="2" y="2" width="13" height="13" rx="3"/><rect x="17" y="2" width="13" height="13" rx="3"/><rect x="2" y="17" width="13" height="13" rx="3"/><rect x="17" y="17" width="13" height="13" rx="3"/></svg>
+    <p>Ritik Jaiswal<small>Senior Software Engineer</small></p>
+    <i></i>
+  </div>
+  <script>(function(s){s.onclick=function(){s.remove()};s.addEventListener("animationend",function(e){if(e.animationName==="splash-out")s.remove()})})(document.getElementById("splash"))</script>
+  <!-- boot:end -->
+  <div id="root"><!--app--></div>
+  <script type="module" src="/src/entry-client.tsx"></script>
 </body>
-
 </html>

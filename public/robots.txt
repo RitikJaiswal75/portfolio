@@ -1,10 +1,4 @@
 User-agent: *
-Disallow: /admin/
-
-Allow: /experience
-Allow: /about
-Allow: /recognitions
-Allow: /sitemap.xml
-Allow: /robots.txt
+Allow: /
 
 Sitemap: https://ritik.cc/sitemap.xml
