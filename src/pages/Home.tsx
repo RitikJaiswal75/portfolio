@@ -1,6 +1,7 @@
 import { Button, Card, Cluster, Container, Section, Stat, StatGroup, Tabs, TabsContent, TabsList, TabsTrigger, TagList, Timeline, TimelineItem } from "@ritik/ui";
 import { certifications, education, experience, highlights, profile, projects, recognition, skills } from "../content/profile";
 import { Shell } from "../sections/Shell";
+import { TravelMap } from "../sections/TravelMap";
 
 export function Home() {
   return (
@@ -71,12 +72,9 @@ export function Home() {
       <Section id="about" title="About">
         <div className="about">
           <div className="prose">{profile.about.map((p) => <p key={p}>{p}</p>)}</div>
-          <img className="about__photo" src="/images/about.webp" alt={`${profile.name} in a dark striped shirt`} width="720" height="960" loading="lazy" />
+          <img className="about__photo" src="/images/trek.webp" alt={`${profile.name} resting with a walking stick on a mountain trek`} width="640" height="800" loading="lazy" />
         </div>
-        <div className="gallery">
-          <img src="/images/trek.webp" alt={`${profile.name} resting with a walking stick on a mountain trek`} width="640" height="800" loading="lazy" />
-          <img src="/images/lake.webp" alt={`${profile.name} leaning on a wooden railing beside a lake and mountains`} width="640" height="800" loading="lazy" />
-        </div>
+        <TravelMap />
       </Section>
 
       <Section id="recognition" title="Recognition">

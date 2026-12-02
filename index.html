@@ -22,7 +22,6 @@
     /* Boot splash. Inline so it paints before any bundle, and CSS alone dismisses it if scripts fail. */
     #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1.25rem; padding: 1.5rem; text-align: center; cursor: pointer;
       background: var(--color-bg, #F4F6FA); color: var(--color-text, #14213D); animation: splash-out .45s cubic-bezier(.7,0,.3,1) 1.5s forwards; }
-    .no-splash #splash { display: none; }
     #splash svg { width: 5.5rem; height: 5.5rem; overflow: visible; }
     #splash rect { fill: var(--color-accent, #2547D0); transform-box: fill-box; transform-origin: center; animation: splash-tile .55s cubic-bezier(.2,1.4,.4,1) both; }
     #splash rect:nth-child(1) { --x: -28px; --y: -28px; }
@@ -38,7 +37,6 @@
     @keyframes splash-out { to { transform: translateY(-100%); visibility: hidden; } }
     @media (prefers-reduced-motion: reduce) { #splash { display: none; } }
   </style>
-  <script>try{if(sessionStorage.getItem("booted"))document.documentElement.classList.add("no-splash");else sessionStorage.setItem("booted","1")}catch(e){}</script>
   <!-- splash:end -->
 </head>
 <body>

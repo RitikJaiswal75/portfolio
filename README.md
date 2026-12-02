@@ -21,7 +21,7 @@ Base CSS targets a phone. Add room with `min-width` queries only, and keep touch
 
 ## Boot splash
 
-Lives inline in `index.html`. It plays once per browser session for about two seconds, a tap skips it,
+Lives inline in `index.html`. It plays on every page load for about two seconds, a tap skips it,
 and it is turned off for people who prefer reduced motion.
 
 ## Layout

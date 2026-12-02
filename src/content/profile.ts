@@ -11,6 +11,8 @@ export const profile = {
     "I work mainly in React, Vue and TypeScript, taking features from product requirements to reliable releases.",
   about: [
     "I own frontend delivery end to end: turning product requirements into interfaces that scale, integrating APIs, and working with product and QA to ship reliable releases. I work mostly in React, Vue and TypeScript, and go further down the stack when the problem needs it.",
+    "My route into frontend was not a straight line. I studied computer and communication engineering in Bengaluru, spent a year as a SOC analyst at TCS chasing security alerts, then moved to building web products: login, profiles and analytics at JioHotstar, and now risk and analytics platforms at Moody’s.",
+    "Outside work I build things I want to use myself, like a medicine tracker and a local file transfer tool, and I sometimes speak at community events.",
     "Away from the keyboard I like long walks, good conversations with new people, and nature photography.",
   ],
   socials: [
@@ -124,3 +126,18 @@ export const certifications = [
   "Python for Everybody specialisation (Coursera, 2020)",
   "Linux: Overview and Installation (LinkedIn Learning, 2022)",
 ] as const;
+
+export const travel = {
+  intro: "Travel is the hobby that gets me furthest from a screen. The taller the peak, the more that place has seen of me. Hover or tap a pin to find out where.",
+  // heat: 1 is a visit, 2 is somewhere I lived. Spots too close to tell apart share one entry.
+  // dx slides the pin head sideways so neighbouring places stay easy to tap.
+  places: [
+    { name: "Pahalgam, Baltal, Amarnath", lon: 75.41, lat: 34.18, heat: 1.6, color: "#E4572E", dx: 34 },
+    { name: "Vaishno Devi", lon: 74.95, lat: 33.03, heat: 1, color: "#7B4FD6", dx: -40 },
+    { name: "Meghalaya", lon: 91.37, lat: 25.47, heat: 1, color: "#1E9E58", dx: 0 },
+    { name: "Mumbai", lon: 72.88, lat: 19.08, heat: 1, color: "#D6246E", dx: -44 },
+    { name: "Pune", lon: 73.86, lat: 18.52, heat: 1, color: "#0B93B5", dx: 32 },
+    { name: "Bengaluru, home for study and work", lon: 77.59, lat: 12.97, heat: 2, color: "#E58E00", dx: 0 },
+    { name: "Rameshwaram", lon: 79.31, lat: 9.29, heat: 1, color: "#2F62E0", dx: 30 },
+  ],
+} as const;

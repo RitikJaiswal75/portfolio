@@ -36,8 +36,31 @@ main:focus { outline: none; }
 .about { display: grid; gap: var(--space-6); }
 .about__photo { width: min(100%, 20rem); height: auto; border-radius: var(--radius-lg); }
 @media (min-width: 46rem) { .about { grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; } }
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
-.gallery img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+.travel { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+.travel__title { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.travel__intro { max-width: 32rem; }
+.travel__credit { font-size: var(--text-xs); color: var(--color-text-muted); }
+.travel__map { width: 100%; max-width: 30rem; height: auto; justify-self: center; overflow: visible; }
+/* Wide screens tuck the faded map into the empty column under the About heading. */
+@media (min-width: 60rem) {
+  #about > .ui-container { position: relative; }
+  .travel__map { position: absolute; left: 0; bottom: 0; width: 36%; pointer-events: none; }
+  .travel__place { pointer-events: auto; }
+}
+.travel__grain, .travel__slab, .travel__column, .travel__tip, .travel__stem { fill: none; stroke-linecap: round; }
+.travel__grain { stroke: var(--color-border-strong); stroke-width: 4.5; opacity: 0.4; }
+.travel__slab { stroke: var(--color-border); stroke-width: 4.5; opacity: 0.6; }
+.travel__column { stroke: currentColor; stroke-width: 4; opacity: 0.55; }
+.travel__tip { stroke: currentColor; stroke-width: 6.5; }
+.travel__stem { stroke: currentColor; stroke-width: 2.5; }
+.travel__place { cursor: pointer; outline: none; }
+.travel__hit { fill: currentColor; fill-opacity: 0.2; }
+.travel__pin { fill: currentColor; stroke: var(--color-surface); stroke-width: 3; }
+.travel__place:hover .travel__hit, .travel__place:focus .travel__hit { fill-opacity: 0.4; stroke: currentColor; stroke-width: 2.5; }
+.travel__label { opacity: 0; pointer-events: none; transition: opacity var(--motion-fast); }
+.travel__label rect { fill: var(--color-surface); stroke: currentColor; stroke-width: 3; }
+.travel__label text { fill: var(--color-text); font-size: 20px; font-weight: 700; }
+.travel__place:hover .travel__label, .travel__place:focus .travel__label { opacity: 1; }
 .prose { display: grid; gap: var(--space-4); max-width: 38rem; }
 
 .rows { display: grid; }
