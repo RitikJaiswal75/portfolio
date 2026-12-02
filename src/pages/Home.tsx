@@ -6,6 +6,7 @@ import { TravelMap } from "../sections/TravelMap";
 export function Home() {
   return (
     <Shell>
+      <div className="hero-field">
       <Container className="hero">
         <div className="hero__text">
           <div className="hero__id">
@@ -21,17 +22,20 @@ export function Home() {
         </div>
         <img className="hero__portrait" src="/images/portrait.webp" alt={`Portrait of ${profile.name}`} width="720" height="960" />
       </Container>
+      </div>
 
-      <Container className="highlights">
-        <StatGroup>
-          {highlights.map((h) => <Stat key={h.value} value={h.value} label={h.label} />)}
-        </StatGroup>
-      </Container>
+      <div className="highlights">
+        <Container>
+          <StatGroup>
+            {highlights.map((h) => <Stat key={h.value} value={h.value} label={h.label} />)}
+          </StatGroup>
+        </Container>
+      </div>
 
       <Section id="experience" title="Experience" intro="Four years across enterprise risk software, streaming and security operations.">
         <Timeline>
           {experience.map((job) => (
-            <TimelineItem key={job.title + job.org} title={job.title} org={job.org} period={job.period} current={"current" in job}>
+            <TimelineItem key={job.title + job.org} title={job.title} org={job.org} period={job.period.replace(" · ", ", ")} current={"current" in job}>
               <ul>{job.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </TimelineItem>
           ))}
@@ -42,8 +46,8 @@ export function Home() {
         <div className="projects">
           {projects.map((p) => (
             <Card key={p.name} className="project">
-              <p className="project__kind">{p.kind}</p>
               <h3 className="project__name">{p.name}</h3>
+              <p className="project__kind">{p.kind}</p>
               <p>{p.description}</p>
               <p className="muted">{p.detail}</p>
               <TagList label={`${p.name} stack`} items={p.stack} />
