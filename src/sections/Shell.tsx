@@ -7,8 +7,8 @@ const links = [
   { label: "Projects", href: "/#projects" },
   { label: "Skills", href: "/#skills" },
   { label: "About", href: "/#about" },
-  { label: "Design system", href: "/system/" },
-] as const;
+  ...(import.meta.env.DEV ? [{ label: "Design system", href: "/system/" }] : []),
+];
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
@@ -25,7 +25,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Cluster className="footer__links">
             {profile.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
           </Cluster>
-          <p className="footer__meta">{profile.name}, {profile.location}. Built with its own <a href="/system/">design system</a>.</p>
+          <p className="footer__meta">{profile.name}, {profile.location}.{import.meta.env.DEV && <> Built with its own <a href="/system/">design system</a>.</>}</p>
         </Container>
       </footer>
     </>

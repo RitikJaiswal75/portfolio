@@ -28,7 +28,7 @@ and it is turned off for people who prefer reduced motion.
 
 - `packages/ui` is **@ritik/ui**, the design system and component library
 - `src/content/profile.ts` holds every fact and line of copy
-- `src/pages` has the home page and the live design system page (`/system/`)
+- `src/pages` has the home page and the live design system page (`/system/`, `npm run dev` only; left out of production builds)
 
 ## Updating content
 

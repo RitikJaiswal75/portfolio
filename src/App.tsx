@@ -1,4 +1,5 @@
 import { Home } from "./pages/Home";
 import { System } from "./pages/System";
 
-export const pageFor = (path: string) => (path.startsWith("/system") ? <System /> : <Home />);
+// The design system page is dev only; the DEV check keeps it out of the production bundle.
+export const pageFor = (path: string) => (import.meta.env.DEV && path.startsWith("/system") ? <System /> : <Home />);
